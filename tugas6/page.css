@@ -1,0 +1,415 @@
+/* --- Global Reset & Wrapper --- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f9; /* Latar belakang body */
+  color: #333;
+}
+
+.dashboard-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- Navigasi Atas (SMK TELKOM MAKASSAR) --- */
+.main-nav {
+  /* Di gambar, bagian ini adalah header paling atas, tapi di replika ini, 
+     kita letakkan di atas container dashboard utama */
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.main-nav h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #00bcd4; /* Warna Biru Teal khas Telkom */
+}
+
+/* --- Container Utama Dashboard (Main + Sidebar) --- */
+.dashboard-container {
+  display: flex;
+  gap: 20px;
+}
+
+/* Kolom Kiri */
+.main-content {
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- Widget Card Umum --- */
+.card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+/* --- Top Widgets (Status + Guru Terbaik) --- */
+.top-widgets {
+  display: flex;
+  gap: 20px;
+}
+
+/* Jurnal Status Card */
+.jurnal-status-card {
+  flex: 3; /* Lebar 3 bagian */
+}
+
+.card-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.jurnal-tabs {
+  display: flex;
+  gap: 10px;
+  background-color: #eee;
+  padding: 5px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.tab {
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background-color: #673939;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.close-tab {
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: 5px;
+    color: #666;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 kolom */
+  gap: 10px;
+  text-align: center;
+}
+
+.status-item {
+  border: 1px solid #e0e0e0;
+  padding: 15px 10px;
+  border-radius: 8px;
+}
+
+.status-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #00bcd4;
+  margin-bottom: 5px;
+}
+
+.status-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+
+/* Guru Terbaik Card */
+.guru-terbaik-card {
+  flex: 1; /* Lebar 1 bagian */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.avatar-lg {
+  width: 80px;
+  height: 80px;
+  background-color: #c0d8f0; 
+  border-radius: 50%;
+  margin-top: 15px;
+  /* Tambahkan gambar/avatar di sini jika ada */
+}
+
+/* --- Aplikasi Section --- */
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.aplikasi-list {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.aplikasi-card {
+  flex: 1;
+  background-color: #fff;
+  padding: 15px 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.aplikasi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.app-icon {
+  background-color: #00bcd4;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.app-label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #555;
+}
+
+/* --- Middle Bottom Widgets (News + Jadwal/Todo) --- */
+.middle-bottom-widgets {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* News lebih lebar */
+  gap: 20px;
+}
+
+/* News Card */
+.news-title {
+    display: flex;
+    align-items: center;
+}
+
+.news-image {
+  width: 100%;
+  height: 150px;
+  background-color: #e0f0f5; 
+  border-radius: 8px;
+  margin-bottom: 10px;
+  /* Ganti dengan gambar berita */
+}
+
+.news-desc {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Jadwal dan To Do List (berada di kolom 1fr) */
+.bottom-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.jadwal-card {
+    flex-grow: 1;
+}
+
+.todo-card {
+    flex-grow: 1;
+}
+
+.todo-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.todo-btn {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.todo-btn.active {
+    background-color: #00bcd4;
+    color: white;
+    border-color: #00bcd4;
+}
+
+/* --- Sidebar Chat (Kolom Kanan) --- */
+.sidebar-chat {
+  width: 300px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0; /* Menjaga lebar tetap */
+  display: flex;
+  flex-direction: column;
+  height: auto; /* Agar menyesuaikan tinggi main content */
+  min-height: 80vh; 
+}
+
+.sidebar-header {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.sidebar-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #333;
+  margin-top: -70%;
+}
+
+.avatar-sm {
+    width: 30px;
+    height: 30px;
+    background-color: #ff9800; /* Placeholder warna avatar */
+    border-radius: 50%;
+}
+
+.chat-list {
+  flex-grow: 1;
+  padding: 15px 20px;
+  overflow-y: auto; 
+}
+
+.chat-item {
+  display: flex;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: flex-start;
+}
+
+.avatar-xs {
+    width: 40px;
+    height: 40px;
+    background-color: #e91e63; /* Placeholder warna avatar */
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.chat-name {
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.chat-message {
+    font-size: 0.9rem;
+    color: #444;
+    margin-top: 0;
+}
+
+.chat-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.chat-input-area {
+  padding: 15px 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input-area input {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 1rem;
+}
+
+.send-btn {
+  background-color: #00bcd4;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* --- Responsiveness Dasar --- */
+@media (max-width: 1024px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar-chat {
+    width: 100%;
+    order: 1; /* Pindahkan sidebar ke atas (opsional) */
+    min-height: auto;
+  }
+
+  .main-content {
+    order: 2;
+  }
+
+  .top-widgets {
+    flex-direction: column;
+  }
+  
+  .middle-bottom-widgets {
+    grid-template-columns: 1fr; /* Satu kolom di tablet */
+  }
+
+  .status-grid {
+    grid-template-columns: repeat(3, 1fr); /* Ubah menjadi 3 kolom agar tidak terlalu sempit */
+  }
+}
+
+@media (max-width: 600px) {
+    .aplikasi-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 aplikasi per baris di mobile */
+    }
+    .status-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .jurnal-status-card {
+        padding: 15px;
+    }
+    .card {
+        padding: 15px;
+    }
+}
